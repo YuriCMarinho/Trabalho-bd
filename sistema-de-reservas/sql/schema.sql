@@ -1,7 +1,7 @@
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 CREATE TYPE tipo_usuario AS ENUM ('ALUNO', 'PROFESSOR', 'ADMIN');
-CREATE TYPE tipo_sala AS ENUM ('SALA', 'LABORATÓRIO');
+CREATE TYPE tipo_sala AS ENUM ('SALA', 'LABORATORIO');
 CREATE TYPE status_reserva AS ENUM ('ATIVA', 'CANCELADA', 'CONCLUIDA');
 
 CREATE DOMAIN email_institucional AS VARCHAR(150) CHECK (VALUE ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$');
@@ -23,7 +23,7 @@ CREATE TABLE sala (
     tipo tipo_sala NOT NULL,
     capacidade INT NOT NULL CHECK (capacidade > 0),
     ativa BOOLEAN NOT NULL DEFAULT true
-);TIMESTAMP
+);
 
 CREATE TABLE recursos (
     id SERIAL PRIMARY KEY,
@@ -41,7 +41,7 @@ CREATE TABLE sala_recursos (
     CONSTRAINT fk_sala_recurso_sala FOREIGN KEY (sala_id)
         REFERENCES sala(id) ON DELETE CASCADE,
     CONSTRAINT fk_sala_recurso_recurso FOREIGN KEY (recurso_id)
-        REFERENCES recurso(id) ON DELETE CASCADE
+        REFERENCES recursos(id) ON DELETE CASCADE
 );
 
 
@@ -51,7 +51,7 @@ CREATE TABLE reserva (
     sala_id INT NOT NULL,
     periodo TSTZRANGE NOT NULL,
     finalidade VARCHAR(200) NOT NULL,
-    status reserva_status NOT NULL DEFAULT 'ATIVA',
+    status status_reserva NOT NULL DEFAULT 'ATIVA',
     criada_em TIMESTAMP NOT NULL DEFAULT now(),
 
 -- confere se é um periodo valido
@@ -75,7 +75,7 @@ CREATE TABLE log_reservas (
     id SERIAL PRIMARY KEY,
     reserva_id  INT,
     usuario_acao_id INT,
-    acao VARCHAR(15) NOT NULL CHECK ('INSERT', 'UPDATE', 'CANCELAMENTO'),
+    acao VARCHAR(15) NOT NULL CHECK (acao IN ('INSERT', 'UPDATE', 'CANCELAMENTO')),
     data_hora TIMESTAMP NOT NULL DEFAULT now(),
     dados_antes JSONB,
     dados_novos JSONB,
