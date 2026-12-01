@@ -94,7 +94,7 @@ BEGIN
 
     IF NOT v_sala_ativa THEN
         RAISE EXCEPTION 'A sala selecionada está inativa.';
-    END IF
+    END IF;
 
     IF NOT EXISTS (SELECT 1 FROM usuario WHERE id = p_usuario_id) THEN
         RAISE EXCEPTION 'Usuário com ID % não encontrado.', p_usuario_id;
