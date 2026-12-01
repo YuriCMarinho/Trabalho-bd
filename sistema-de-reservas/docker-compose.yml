@@ -1,0 +1,10 @@
+services:
+  db:
+    image: postgres:16
+    container_name: reserva_salas_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin_password
+      POSTGRES_DB: sistema_reservas
+    ports:
+      - "5433:5432"
