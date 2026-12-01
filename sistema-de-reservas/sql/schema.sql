@@ -13,7 +13,7 @@ CREATE TABLE usuario (
     email email_institucional NOT NULL UNIQUE,
     matricula VARCHAR(30) NOT NULL UNIQUE,
     tipo tipo_usuario NOT NULL DEFAULT 'ALUNO',
-    criado_em TIMESTAMP NOT NULL DEFAULT now()
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE sala (
@@ -52,7 +52,7 @@ CREATE TABLE reserva (
     periodo TSTZRANGE NOT NULL,
     finalidade VARCHAR(200) NOT NULL,
     status status_reserva NOT NULL DEFAULT 'ATIVA',
-    criada_em TIMESTAMP NOT NULL DEFAULT now(),
+    criado_em TIMESTAMPTZ NOT NULL DEFAULT now(),
 
 -- confere se é um periodo valido
     CONSTRAINT ck_periodo_valido CHECK ((NOT isempty(periodo)) AND lower(periodo) < upper(periodo)),
@@ -68,7 +68,6 @@ CREATE TABLE reserva (
         sala_id WITH =,
         periodo WITH &&
     ) WHERE (status = 'ATIVA')
-     
 );
 
 CREATE TABLE log_reservas (
@@ -76,7 +75,7 @@ CREATE TABLE log_reservas (
     reserva_id  INT,
     usuario_acao_id INT,
     acao VARCHAR(15) NOT NULL CHECK (acao IN ('INSERT', 'UPDATE', 'CANCELAMENTO')),
-    data_hora TIMESTAMP NOT NULL DEFAULT now(),
+    data_hora TIMESTAMPTZ NOT NULL DEFAULT now(),
     dados_antes JSONB,
     dados_novos JSONB,
 
